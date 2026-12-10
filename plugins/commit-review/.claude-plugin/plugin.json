@@ -1,0 +1,21 @@
+{
+  "name": "commit-review",
+  "description": "Commit review of a branch: a numbered list of its commits told in plain product language (what changed for people, with an example), short, plus an HTML review page where each topic is ticked off — a code review and pull request review aid.",
+  "version": "1.0.0",
+  "author": {
+    "name": "IbrahimDekkush",
+    "url": "https://github.com/JashIbra"
+  },
+  "homepage": "https://github.com/JashIbra/commit-review",
+  "keywords": [
+    "claude-code",
+    "claude-code-plugin",
+    "claude-skill",
+    "code-review",
+    "commit-review",
+    "pull-request",
+    "git",
+    "changelog",
+    "review-checklist"
+  ]
+}

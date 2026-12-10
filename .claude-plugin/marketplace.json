@@ -1,0 +1,19 @@
+{
+  "name": "commit-review-marketplace",
+  "owner": {
+    "name": "IbrahimDekkush",
+    "url": "https://github.com/JashIbra"
+  },
+  "plugins": [
+    {
+      "name": "commit-review",
+      "source": "./plugins/commit-review",
+      "description": "Commit-by-commit review of a branch: a numbered list of commits told in plain product language, plus an HTML review page with checkboxes.",
+      "version": "1.0.0"
+    }
+  ],
+  "metadata": {
+    "description": "A Claude Code skill that turns a branch's commits into a short, plain-language review list and a tickable HTML review page.",
+    "version": "1.0.0"
+  }
+}

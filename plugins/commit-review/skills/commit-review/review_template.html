@@ -43,6 +43,8 @@ h2 { font-size: 16px; font-weight: 600; margin: 0; text-wrap: balance; }
   padding: 4px 10px; cursor: pointer; }
 .toggle:hover { border-color: var(--accent); }
 .body { padding: 0 16px 16px 16px; display: flex; flex-direction: column; gap: 10px; }
+/* The hidden attribute must win over the display of .body and .toggle, or a ticked item never folds. */
+[hidden] { display: none !important; }
 .item.done:not(.open) h2 { color: var(--done-fg); font-weight: 500; }
 .item.done:not(.open) .hashes { display: none; }
 .item.done:not(.open) header { padding-block: 10px; align-items: center; }

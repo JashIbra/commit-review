@@ -7,7 +7,8 @@ description: Commit review of the current branch for the owner — a numbered li
 
 The owner reads this list to review the branch commit by commit, and later reuses the wording as user
 documentation (a help text behind a «?»). So every line must be true, short, and understandable by a
-person who has not seen the code. Answer in the language the owner writes in (normally Russian).
+person who has not seen the code. The list, the page and the reply are in the language the
+person writes to you in; the examples below are in Russian, their fixed words exist in every language.
 
 Arguments, all optional: a base branch (default `origin/develop`), a commit range, extra repository
 paths. With no arguments: the current branch against `origin/develop`.
@@ -222,8 +223,13 @@ After saving the list, build and publish that page:
 ```bash
 python3 ~/.claude/skills/commit-review/build_review_page.py <list.md> <scratchpad>/commit-review.html \
   ~/.claude/skills/commit-review/review_template.html "<Ревью бэкенда: тема ветки>" \
-  "Ветка <code>branch</code> в <code>repo</code>." "review-<repo>-<branch>"
+  "Ветка <code>branch</code> в <code>repo</code>." "review-<repo>-<branch>" <language>
 ```
+
+`<language>` is the language of the list: `ru` and `en` are in `page_words.json` beside the script. For any other language
+write a JSON file in the scratchpad with the keys of `en` translated (`dir` is `rtl` for Arabic, Persian, Urdu, Hebrew) and
+pass its path. The labels of the list («Было», «Стало», «Добавлено», «Зачем», «Пример») and the start of its closing line
+(«Не описаны») are exactly the words of that file.
 
 Publish the HTML with the Artifact tool (first time with `icon: "checklist"`), and on every later change of the list
 rebuild and republish the SAME file path, so the link and the owner's ticks stay (ticks live in his browser's storage

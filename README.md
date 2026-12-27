@@ -11,7 +11,7 @@ closing line. Made for reviewing a branch before a merge, and for reusing the wo
 - After the list is saved, the skill builds an HTML review page (`build_review_page.py`, `review_template.html`):
   a checkbox per topic, a ticked topic folds to its title, a counter of checked topics, a click on a hash copies it.
 - `reference-example.md` is the approved sample list; the skill copies its shape exactly. The sample is in Russian,
-  the skill answers in the language you write in.
+  the list, the page and the reply are in the language you write in.
 - Needs `git` and `python3`.
 
 ## Install

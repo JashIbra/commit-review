@@ -1,0 +1,42 @@
+{
+  "ru": {
+    "lang": "ru",
+    "dir": "ltr",
+    "before": "Было",
+    "after": "Стало",
+    "added": "Добавлено",
+    "why": "Зачем",
+    "example": "Пример",
+    "other_labels": [
+      "Как считается",
+      "Что хранится",
+      "Зачем все эти проверки"
+    ],
+    "not_described": "Не описаны",
+    "copy": "Скопировать",
+    "copy_hint": "Нажатие на номер коммита копирует его.",
+    "checked_progress": "Проверено {checked} из {total}",
+    "expand_all": "Раскрыть все",
+    "expand": "Раскрыть",
+    "collapse": "Свернуть",
+    "done": "Готово"
+  },
+  "en": {
+    "lang": "en",
+    "dir": "ltr",
+    "before": "Before",
+    "after": "After",
+    "added": "Added",
+    "why": "Why",
+    "example": "Example",
+    "other_labels": [],
+    "not_described": "Not described",
+    "copy": "Copy",
+    "copy_hint": "Click a commit hash to copy it.",
+    "checked_progress": "Checked {checked} of {total}",
+    "expand_all": "Expand all",
+    "expand": "Expand",
+    "collapse": "Collapse",
+    "done": "Done"
+  }
+}

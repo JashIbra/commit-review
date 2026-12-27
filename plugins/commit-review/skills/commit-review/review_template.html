@@ -60,6 +60,9 @@ p { margin: 0; overflow-wrap: anywhere; }
 .lab.now, .lab.add { background: var(--accent-soft); color: var(--accent); }
 .lab.add { background: var(--add-soft); color: var(--add); }
 .lab.why { background: var(--why-soft); color: var(--muted); }
+.finish { align-self: stretch; min-height: 44px; background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 10px;
+  color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; padding: 8px 16px; }
+.item { scroll-margin-top: 12px; }
 .tail { color: var(--muted); font-size: 13px; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 520px) { .row { grid-template-columns: 1fr; gap: 2px; } .item header { flex-wrap: wrap; } }
@@ -91,13 +94,30 @@ p { margin: 0; overflow-wrap: anywhere; }
     itemBody.hidden = isChecked && !isOpen;
     toggleButton.hidden = !isChecked;
     toggleButton.textContent = isOpen ? 'Свернуть' : 'Раскрыть';
+    reviewItem.querySelector('.finish').textContent = isChecked ? 'Свернуть' : 'Проверено';
     document.getElementById('done-count').textContent = reviewItems.filter(function (otherItem) { return checkedByItemKey[otherItem.dataset.key]; }).length;
   }
+  function setItemChecked(reviewItem, isChecked) {
+    checkedByItemKey[reviewItem.dataset.key] = isChecked;
+    reviewItem.classList.remove('open');
+    saveChecked(); renderReviewItem(reviewItem);
+  }
+  // The button under the last line of an item: a long item is ticked where its reading ends, without scrolling back.
+  function addFinishButton(reviewItem) {
+    var finishButton = document.createElement('button');
+    finishButton.type = 'button'; finishButton.className = 'finish';
+    finishButton.addEventListener('click', function () {
+      setItemChecked(reviewItem, true);
+      // The folded item stays at the top of the window, so the next one starts right under it.
+      reviewItem.scrollIntoView({ block: 'start' });
+      reviewItem.querySelector('input').focus({ preventScroll: true });
+    });
+    reviewItem.querySelector('.body').appendChild(finishButton);
+  }
   reviewItems.forEach(function (reviewItem) {
+    addFinishButton(reviewItem);
     reviewItem.querySelector('input').addEventListener('change', function (event) {
-      checkedByItemKey[reviewItem.dataset.key] = event.target.checked;
-      reviewItem.classList.remove('open');
-      saveChecked(); renderReviewItem(reviewItem);
+      setItemChecked(reviewItem, event.target.checked);
     });
     reviewItem.querySelector('.toggle').addEventListener('click', function () {
       reviewItem.classList.toggle('open'); renderReviewItem(reviewItem);

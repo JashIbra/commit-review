@@ -23,6 +23,8 @@ closing line. Made for reviewing a branch before a merge, and for reusing the wo
 
 Or copy `plugins/commit-review/skills/commit-review/` into `~/.claude/skills/`.
 
+If the skill is useful to you, a star on [the repository](https://github.com/JashIbra/commit-review) helps others find it.
+
 ## License
 
 See [LICENSE](LICENSE).

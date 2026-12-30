@@ -7,6 +7,7 @@
     "added": "Добавлено",
     "why": "Зачем",
     "example": "Пример",
+    "for_all_commits": "Для всех коммитов ниже",
     "other_labels": [
       "Как считается",
       "Что хранится",
@@ -34,6 +35,7 @@
     "added": "Added",
     "why": "Why",
     "example": "Example",
+    "for_all_commits": "For all commits below",
     "other_labels": [],
     "not_described": "Not described",
     "copy": "Copy",

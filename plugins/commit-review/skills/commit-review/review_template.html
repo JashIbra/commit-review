@@ -54,6 +54,10 @@ h2 { font-size: 16px; font-weight: 600; margin: 0; text-wrap: balance; }
 .item.done:not(.open) header { padding-block: 10px; align-items: center; }
 .item.done:not(.open) .tick { padding-top: 0; }
 .commit { border-top: 1px solid var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+/* A note shared by the commits under it: one line runs along the note and all of them, and nothing cuts the note off. */
+.shared-note-group { border-inline-start: 3px solid var(--accent); padding-inline-start: 14px; display: flex; flex-direction: column; gap: 10px; }
+.shared-note-title { font-size: 13px; font-weight: 600; color: var(--accent); }
+.note + .commit { border-top: 0; padding-top: 0; }
 .chead { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; }
 code { font-family: var(--mono); font-size: 12.5px; overflow-wrap: anywhere; }
 .note { background: var(--why-soft); border-radius: 8px; padding: 8px 12px; }

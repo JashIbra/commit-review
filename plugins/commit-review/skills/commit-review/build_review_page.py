@@ -108,11 +108,14 @@ for review_item in review_items:
 <button class="toggle" type="button" id="toggle-{review_item['number']}" hidden></button>
 </header>
 <div class="body">''')
+    has_shared_note = bool(review_item['notes'] and review_item['commits'])
+    if has_shared_note:
+        page_parts.append(f'<div class="shared-note-group"><p class="shared-note-title">{html.escape(page_words["for_all_commits"])}</p>')
     for note in review_item['notes']:
         page_parts.append('<div class="note">' + render_labelled_paragraphs(note) + '</div>')
     for commit in review_item['commits']:
         page_parts.append('<article class="commit"><div class="chead">' + (render_risk_mark(commit['risk']) if commit['risk'] else '') + format_inline_markup(commit['heading']) + '</div>' + '\n'.join(render_labelled_paragraphs(commit_line) for commit_line in commit['lines']) + '</article>')
-    page_parts.append('</div></section>')
+    page_parts.append(('</div>' if has_shared_note else '') + '</div></section>')
 tail_html = ''.join('<p class="tail">' + format_inline_markup(tail_line) + '</p>' for tail_line in tail_lines)
 checked_progress_html = html.escape(page_words['checked_progress']).replace('{checked}', '<b id="done-count">0</b>').replace('{total}', str(len(review_items)))
 risk_legend_html = '<ul class="risks">' + ''.join(f'<li><span aria-hidden="true">{risk}</span> {html.escape(meaning)}</li>' for risk, meaning in RISKS.items()) + '</ul>' if has_risk_marks else ''

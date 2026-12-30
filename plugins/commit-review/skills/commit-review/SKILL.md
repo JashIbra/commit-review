@@ -266,6 +266,33 @@ rebuild and republish the SAME file path, so the link and the owner's ticks stay
 under the key given). One page per repository (backend, app). Give him the link in the reply; the chat answer then
 carries only what changed, never the whole list again unless he asks.
 
+## The stranger's reading — no list goes out without it
+
+Whoever wrote the list cannot see its unclear words: the author knows the topic of the branch and completes them in the
+head. The owner opens ONE commit and knows only the whole product. So another reader checks, every time, also after a
+rewording:
+
+1. Launch a fresh agent (a cheap model is enough) with the path of the list and this order, and nothing about the branch:
+   «You know the whole product and not what this branch is about. Read every line («Было», «Стало», «Добавлено», «Зачем»,
+   the title of a topic) as if it were the only line you see. Name every noun and every "it" or "this" that could mean
+   two things in the product, with both meanings and a wording that leaves one. Name every line after which you would ask
+   "what is this about?". The title of the page and the lines above do not count as an explanation. Look words up in the
+   product's texts, not in the commits. Do not judge style.»
+2. Take from its answer only the words that really have two readings in the product, and swap word for word, everywhere in the
+   list. One or two words are added, never an explanation, a definition or a second sentence:
+   - «список» → «список уведомлений», «список заданий», «список учеников», «список чатов»;
+   - «задание» → the kind it is: «заучивание», «глобальное повторение», «интервальное повторение», «тест»; bare «задание»
+     only when every kind is meant;
+   - «проверка» → of the teacher or of the server; «назначение» → of a teacher or of a task; «обновление» → of the server or of
+     the app; «отключение», «отметка», «заявка», «решение» → whose and of what.
+   The kind is read in the code, not guessed. «It is clear from the context» is not an answer. The list must stay as
+   short as it was: when it grew by more than about 5 %, explanations have crept in; cut them.
+3. Only then the page is built and the link given.
+
+Why: 2026-12-30 a list about notifications said «принятое заучивание остаётся в списке» in some twenty lines. The product
+also has a list of tasks, and the owner took it for a change of that list. The rule about words with two readings stood in
+section 3 already; the author had read it and saw nothing to complete. Each such word costs the owner a question.
+
 ## Before sending — check each item
 
 - Would the owner ask «что это значит?» about any word in it? Then the word is wrong.

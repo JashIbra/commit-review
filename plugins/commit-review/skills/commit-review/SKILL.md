@@ -307,7 +307,7 @@ rewording:
    - «список» → «список уведомлений», «список заданий», «список учеников», «список чатов»;
    - «задание» → the kind it is: «заучивание», «глобальное повторение», «интервальное повторение», «тест»; bare «задание»
      only when every kind is meant;
-   - «проверка» → of the teacher or of the server; «назначение» → of a teacher or of a task; «обновление» → of the server or of
+   - «проверка» → of the teacher or of the server; «назначение» → of a teacher or of a task; «обновление» → «выложили на сервер» or of
      the app; «отключение», «отметка», «заявка», «решение» → whose and of what.
    The kind is read in the code, not guessed. «It is clear from the context» is not an answer. The list must stay as
    short as it was: when it grew by more than about 5 %, explanations have crept in; cut them.

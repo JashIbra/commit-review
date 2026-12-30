@@ -68,10 +68,10 @@ def render_risk_mark(risk):
     meaning = html.escape(RISKS[risk])
     return f'<span class="risk" role="img" aria-label="{meaning}" title="{meaning}">{risk}</span>'
 def render_risk_bar(commits):
-    # One segment per commit line, the highest risk first: how many lines the topic has and what they mostly are.
+    # One segment per commit line, in the order of the lines: the reader sees where in the topic the risky ones stand.
     risks_of_topic = [commit['risk'] for commit in commits]
     counts = ', '.join(f'{risk} {risks_of_topic.count(risk)}' for risk in RISKS if risk in risks_of_topic)
-    segments = ''.join(f'<i class="level-{level}"></i>' * risks_of_topic.count(risk) for level, risk in enumerate(RISKS, start=1))
+    segments = ''.join(f'<i class="level-{list(RISKS).index(risk) + 1}"></i>' for risk in risks_of_topic)
     return f'<div class="risk-bar" role="img" aria-label="{counts}" title="{counts}">{segments}</div>'
 LABELS = [page_words[key] for key in ('before', 'after', 'added', 'why', 'example')] + page_words['other_labels']
 COPY_TITLE = html.escape(page_words['copy'])

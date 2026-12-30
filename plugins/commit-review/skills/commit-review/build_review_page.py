@@ -67,12 +67,14 @@ if has_risk_marks and unmarked_commits:
 def render_risk_mark(risk):
     meaning = html.escape(RISKS[risk])
     return f'<span class="risk" role="img" aria-label="{meaning}" title="{meaning}">{risk}</span>'
-def render_risk_bar(commits):
-    # One segment per commit line, in the order of the lines: the reader sees where in the topic the risky ones stand.
+def render_risk_ring(commits):
+    # The share of each risk in the topic, clockwise from the top in the order of the commit lines; one size for every topic.
     risks_of_topic = [commit['risk'] for commit in commits]
     counts = ', '.join(f'{risk} {risks_of_topic.count(risk)}' for risk in RISKS if risk in risks_of_topic)
-    segments = ''.join(f'<i class="level-{list(RISKS).index(risk) + 1}"></i>' for risk in risks_of_topic)
-    return f'<div class="risk-bar" role="img" aria-label="{counts}" title="{counts}">{segments}</div>'
+    degrees_per_line = 360 / len(risks_of_topic)
+    arcs = ', '.join(f'var(--risk-{list(RISKS).index(risk) + 1}) {position * degrees_per_line:.1f}deg {(position + 1) * degrees_per_line:.1f}deg'
+                     for position, risk in enumerate(risks_of_topic))
+    return f'<span class="risk-ring" role="img" aria-label="{counts}" title="{counts}" style="background: conic-gradient({arcs})"></span>'
 LABELS = [page_words[key] for key in ('before', 'after', 'added', 'why', 'example')] + page_words['other_labels']
 COPY_TITLE = html.escape(page_words['copy'])
 def format_inline_markup(text):
@@ -97,11 +99,12 @@ for review_item in review_items:
     hash_buttons_html = ' '.join(f'<button class="hash" type="button" data-hash="{hash_text}" title="{COPY_TITLE}">{hash_text}</button>' for hash_text in review_item['hashes'])
     title_html = format_inline_markup(review_item['title'][0].upper() + review_item['title'][1:])
     hash_buttons_html += ''.join(f' <span class="chead"><code>{html.escape(file_name)}</code></span>' for file_name in review_item['files'])
-    risk_bar_html = render_risk_bar(review_item['commits']) if has_risk_marks and review_item['commits'] else ''
+    if has_risk_marks and review_item['commits']:
+        title_html = render_risk_ring(review_item['commits']) + title_html
     page_parts.append(f'''<section class="item" id="item-{review_item['number']}" data-key="{review_item['number']}">
 <header>
 <label class="tick"><input type="checkbox" id="check-{review_item['number']}"><span class="num">{review_item['number']}</span></label>
-<div class="head"><h2>{title_html}</h2>{risk_bar_html}<div class="hashes">{hash_buttons_html}</div></div>
+<div class="head"><h2>{title_html}</h2><div class="hashes">{hash_buttons_html}</div></div>
 <button class="toggle" type="button" id="toggle-{review_item['number']}" hidden></button>
 </header>
 <div class="body">''')

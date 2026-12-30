@@ -255,6 +255,12 @@ write a JSON file in the scratchpad with the keys of `en` translated (`dir` is `
 pass its path. The labels of the list («Было», «Стало», «Добавлено», «Зачем», «Пример») and the start of its closing line
 («Не описаны») are exactly the words of that file.
 
+**No dividers inside a topic.** A topic is one card, and everything in it («Было», its commits, their «Стало» and «Зачем»)
+belongs together: no line, no separate box, no coloured stripe and no caption that explains the connection. Only space
+stands between the commits; the border of the card separates one topic from another.
+Why: 2026-12-30 a line under a shared «Было» made the owner take it for a thing of its own. The first repair drew a green
+stripe and a caption over it; he had only wanted the line gone. Repair what was named, add nothing.
+
 Publish the HTML with the Artifact tool (first time with `icon: "checklist"`), and on every later change of the list
 rebuild and republish the SAME file path, so the link and the owner's ticks stay (ticks live in his browser's storage
 under the key given). One page per repository (backend, app). Give him the link in the reply; the chat answer then

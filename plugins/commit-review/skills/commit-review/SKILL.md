@@ -119,18 +119,27 @@ Read `reference-example.md` before writing a list. If anything below seems to sa
   - When any item is marked, put one line above the list saying what `[UI]` means.
 - **Every commit line starts with its mark of risk**, before the hash: `* 🔴 `e5c046bc` · `File.cs:42``. The mark says how
   much a mistake in the commit would harm people:
-  - 🔴 great damage: moved or deleted data, who may see or do what, two people changing the same thing at once.
-  - 🟡 medium impact: who is told, when, how much, a limit, a counting rule.
+  - Never mark by the topic of the commit («two people at once», «a migration», «a deletion»). Read the code, imagine the change
+    is broken, and answer two questions: what exactly does a person lose or a stranger see, and how often would it happen?
+  - 🔴 great damage: work or data lost for good, a stranger gets another person's data again and again, somebody gets past a
+    ban, or many people cannot do their main action.
+  - 🟡 medium impact: it is noticed and put right (press again, assign again), a message is missing, late or superfluous, or
+    the damage is small and needs a rare coincidence of one second.
   - 🟢 small impact: wording, looks, one more call of a rule already read in another line.
+  - Example: a father is unlinked in the very second his news about the child is written. One small item of news, one second:
+    🟡. The code that chooses which parent gets every item of news: a mistake sends them to a stranger each time: 🔴.
   - The meaning of a mark names the impact of a mistake, never how to read or check («line by line», «skim»): the owner
     decides that himself (2026-12-30).
-  - Take the level from the diff, not from the message. In doubt between two levels, the higher one. A commit split into
+  - Take the level from the diff, not from the message. In doubt between two levels, read the code further until the two
+    questions are answered; never raise a mark just in case. A commit split into
     several «hash · file» lines gets a mark on each line by what that line changes.
   - Mark all lines or none: the page builder refuses a half-marked list. It shows the meaning of the marks at the top of
     the page and draws before the topic's title a ring with the share of each risk, clockwise in the order of the lines, so the title
     in the list carries no mark. One dot for the whole topic misled the owner (2026-12-30): red for one line of eleven.
     A bar of one segment per line had a different length in every topic and looked uneven to him.
   - Mostly red means nothing: when more than about a third of the lines are red, look at each red one again.
+    A second look also asks whether a 🟡 is too low, but a mark changes only when the code proves it, never to agree with
+    the owner's doubt. Why: 2026-12-30 23 of 70 lines were red by their topic; read by the two questions, 12 stayed.
   Why: 2026-12-30 the owner reviewed 70 lines and could not tell where to concentrate and what to run through.
 - No tables. Sub-bullets only for a real enumeration (the five sections, the steps of an example).
 - The whole list reads in two or three minutes. If an item needs more than about five lines, it is

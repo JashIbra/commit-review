@@ -21,9 +21,9 @@
     "collapse": "Свернуть",
     "done": "Готово",
     "risks": {
-      "🔴": "Высокий риск, читать построчно: перенос и удаление данных, доступ, одновременные действия.",
-      "🟡": "Средний риск, проверить правило: кому, когда и сколько.",
-      "🟢": "Низкий риск, пробежать глазами: тексты, внешний вид, мелкие правки."
+      "🔴": "Особое внимание: ошибка нанесёт большой урон, например пропадут данные или их увидит чужой человек.",
+      "🟡": "Среднее влияние: ошибку люди заметят, но данные останутся целы.",
+      "🟢": "Малое влияние: ошибка почти ничего не испортит."
     }
   },
   "en": {
@@ -44,9 +44,9 @@
     "collapse": "Collapse",
     "done": "Done",
     "risks": {
-      "🔴": "High risk, read line by line: moved and deleted data, access, simultaneous actions.",
-      "🟡": "Medium risk, check the rule: who, when and how much.",
-      "🟢": "Low risk, skim: wording, looks, small edits."
+      "🔴": "Special attention: a mistake does great damage, for example data is lost or a stranger sees it.",
+      "🟡": "Medium impact: people notice a mistake, but no data is lost.",
+      "🟢": "Small impact: a mistake spoils almost nothing."
     }
   }
 }

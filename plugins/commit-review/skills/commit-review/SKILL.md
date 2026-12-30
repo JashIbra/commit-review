@@ -118,10 +118,12 @@ Read `reference-example.md` before writing a list. If anything below seems to sa
     one line per change at most.
   - When any item is marked, put one line above the list saying what `[UI]` means.
 - **Every commit line starts with its mark of risk**, before the hash: `* 🔴 `e5c046bc` · `File.cs:42``. The mark says how
-  carefully to read, by what breaks for people when the commit has a mistake:
-  - 🔴 high, read line by line: moved or deleted data, who may see or do what, two people changing the same thing at once.
-  - 🟡 medium, check the rule: who is told, when, how much, a limit, a counting rule.
-  - 🟢 low, skim: wording, looks, one more call of a rule already read in another line.
+  much a mistake in the commit would harm people:
+  - 🔴 great damage: moved or deleted data, who may see or do what, two people changing the same thing at once.
+  - 🟡 medium impact: who is told, when, how much, a limit, a counting rule.
+  - 🟢 small impact: wording, looks, one more call of a rule already read in another line.
+  - The meaning of a mark names the impact of a mistake, never how to read or check («line by line», «skim»): the owner
+    decides that himself (2026-12-30).
   - Take the level from the diff, not from the message. In doubt between two levels, the higher one. A commit split into
     several «hash · file» lines gets a mark on each line by what that line changes.
   - Mark all lines or none: the page builder refuses a half-marked list. It shows the meaning of the marks at the top of

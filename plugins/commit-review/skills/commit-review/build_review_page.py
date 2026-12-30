@@ -29,6 +29,26 @@ for raw_line in raw_lines:
         joined_lines[-1] += ' ' + stripped_line
     else:
         joined_lines.append(raw_line)
+def refuse_lines_without_facts():
+    """No page while a line of the list has no record of the reader who checked it against the code.
+
+    The record is found by the exact text of the line, so a reworded line has to be checked again.
+    """
+    facts_path = os.path.splitext(source_path)[0] + '-facts.json'
+    records_by_line = {}
+    if os.path.isfile(facts_path):
+        with open(facts_path, encoding='utf-8') as facts_file:
+            records_by_line = {record['line']: record for record in json.load(facts_file)}
+    labels = tuple(f"{page_words[key]}:" for key in ('before', 'after', 'added'))
+    claims = [line.strip()[2:].strip() for line in joined_lines if line.strip().startswith('* ')]
+    unchecked_claims = [
+        claim for claim in claims if claim.startswith(labels)
+        and not all(str(records_by_line.get(claim, {}).get(field, '')).strip() for field in ('when', 'code'))
+    ]
+    if unchecked_claims:
+        sys.exit(f'NO PAGE: {len(unchecked_claims)} lines were not checked against the code (section '
+                 f'"The reading against the code"), records expected in {facts_path}:\n' + '\n'.join(unchecked_claims))
+refuse_lines_without_facts()
 # The marks of risk, the highest first, each with its meaning.
 RISKS = page_words['risks']
 RISK_PATTERN = '(' + '|'.join(map(re.escape, RISKS)) + r')\s+'

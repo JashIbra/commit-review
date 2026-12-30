@@ -173,8 +173,6 @@ Read `reference-example.md` before writing a list. If anything below seems to sa
     commit and names it by hash.
   - Every check gets one concrete input that it refuses or accepts: «блок „сура 112“ прислал аяты суры
     113» — the owner tells checks apart by their examples, not by their names.
-  - If the diff does not show where a claim comes from («в расписании ученика»), the claim is not
-    verified: read the callers before writing it, or leave it out.
 - **Only what happens.** Do not write a line about something that does not happen («учитель с
   меньшим числом часов баллы не теряет») unless the owner asked that exact question and wants it kept.
 - **Product language.** What a person sees, gets, or is scored for. No class, method, field, table,
@@ -198,9 +196,8 @@ Read `reference-example.md` before writing a list. If anything below seems to sa
 - **Say precisely what is counted and what is added**, so two true lines do not read as a
   contradiction («каждая проверка идёт в статистику» next to «ночные часы не прибавляются» needs
   «к часам ожидания»).
-- **Verify before writing.** «Влияет / не влияет на балл», «засчитывается / нет», a threshold, a
-  default — each is read from the code, not inferred from a name. The owner will ask «почему», and the
-  answer must already be known.
+- **Never write a line from the commit's message alone**: a word like "again" or "moved" there has a case behind it that
+  only the code shows. The section "The reading against the code" checks every line for this.
 
 ## 4. When the owner questions an item
 
@@ -266,6 +263,32 @@ rebuild and republish the SAME file path, so the link and the owner's ticks stay
 under the key given). One page per repository (backend, app). Give him the link in the reply; the chat answer then
 carries only what changed, never the whole list again unless he asks.
 
+## The reading against the code — the script builds no page without it
+
+The author of the list cannot be the one who confirms it: a skipped check looks the same as a done one. So a reader of its
+own checks each line, and leaves a record that the script asks for.
+
+1. Launch a fresh agent (one for about 40 lines, in parallel) with the path of the list, the path of the repository, the
+   base branch and this order, and not a word of what you believe:
+   «For every line «Было», «Стало», «Добавлено» open the commit's diff, the code that calls it, and for «Было» the code
+   before the commit. Find one real case: who does what, and when does the code come to this place? Then compare the line
+   with the case. Refuse a line that is untrue, that promises what does not happen, whose case cannot occur, or that leaves out who or
+   what causes it («a moved test»: moved by whom?) or that the case is a rare coincidence. The commit's message is not
+   evidence. Answer for each line with its exact text: `when` (the case in one sentence), `code` (the file and lines that prove
+   it), or the refusal with what really happens and the wording you would accept.»
+2. A refused line is rewritten from what really happens, at the same length, and goes back to the reader. You never write
+   the record of a line yourself.
+3. The passed lines go into `<name of the list>-facts.json` beside the list: `[{"line": "Стало: …", "when": "…",
+   "code": "File.cs:42"}]`, the text after the bullet, letter for letter. The script finds a record by that text, so a reworded
+   line, also one reworded after a question of the owner, is checked again before the page is built.
+   A product of several repositories: name them all in the order. «Приходил только пуш» is true or not in the app, not on the
+   server. The same reader checks its own refused lines again; two or three rounds are usual.
+4. When the owner asks about a line, its record already holds the answer: who, when, where in the code.
+
+Why: 2026-12-31 a line said «о перенесённом тесте сообщается снова». Nobody had looked who moves a test and when; the word came
+from the commit's message. The case was a rare coincidence of one second, and nothing was announced twice. The rule "verify
+before writing" stood here already; nothing showed that it had been skipped.
+
 ## The stranger's reading — no list goes out without it
 
 Whoever wrote the list cannot see its unclear words: the author knows the topic of the branch and completes them in the
@@ -291,7 +314,7 @@ rewording:
 3. The same reader takes every sentence literally: what does the person do, and what do they see? A figure of speech is
    replaced by that action, at the same length: not «ученик может вернуться к датам отпуска» (as if by a time machine) but
    «ученик и позже увидит, по какое число одобрен отпуск».
-4. Only then the page is built and the link given.
+4. Then the reading against the code, on the final wording, and only after it the page and the link.
 
 Why: 2026-12-30 a list about notifications said «принятое заучивание остаётся в списке» in some twenty lines. The product
 also has a list of tasks, and the owner took it for a change of that list. The rule about words with two readings stood in

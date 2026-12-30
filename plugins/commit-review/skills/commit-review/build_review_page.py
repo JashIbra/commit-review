@@ -49,6 +49,26 @@ def refuse_lines_without_facts():
         sys.exit(f'NO PAGE: {len(unchecked_claims)} lines were not checked against the code (section '
                  f'"The reading against the code"), records expected in {facts_path}:\n' + '\n'.join(unchecked_claims))
 refuse_lines_without_facts()
+def refuse_lines_nobody_retold():
+    """No page while a line has no retelling by the reader who does not know the branch.
+
+    True and understandable are two things: the reader against the code passes a true line that nobody can follow.
+    """
+    retellings_path = os.path.splitext(source_path)[0] + '-retold.json'
+    retelling_by_line = {}
+    if os.path.isfile(retellings_path):
+        with open(retellings_path, encoding='utf-8') as retellings_file:
+            retelling_by_line = {record['line']: record.get('retold') for record in json.load(retellings_file)}
+    labels = tuple(f"{page_words[key]}:" for key in ('before', 'after', 'added'))
+    claims = [line.strip()[2:].strip() for line in joined_lines if line.strip().startswith('* ')]
+    lines_nobody_retold = [
+        claim for claim in claims
+        if claim.startswith(labels) and not str(retelling_by_line.get(claim) or '').strip()
+    ]
+    if lines_nobody_retold:
+        sys.exit(f'NO PAGE: {len(lines_nobody_retold)} lines were not retold by the stranger (section '
+                 f'"The stranger\'s reading"), retellings expected in {retellings_path}:\n' + '\n'.join(lines_nobody_retold))
+refuse_lines_nobody_retold()
 # The marks of risk, the highest first, each with its meaning.
 RISKS = page_words['risks']
 RISK_PATTERN = '(' + '|'.join(map(re.escape, RISKS)) + r')\s+'

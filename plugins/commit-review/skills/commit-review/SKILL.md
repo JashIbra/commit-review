@@ -301,7 +301,13 @@ rewording:
    two things in the product, with both meanings and a wording that leaves one. Name every line after which you would ask
    "what is this about?". The title of the page and the lines above do not count as an explanation. Look words up in the
    product's texts, not in the commits. Name every sentence that, taken
-   literally, says something else than it means. Do not judge style.»
+   literally, says something else than it means. Then retell every «Было», «Стало» and «Добавлено» as a story: who did what,
+   and what did that person get or see? Use only the line. Refuse a line you cannot retell so, one you had to read twice, and
+   one that tells the order of the server's steps («first the school was changed, the teacher was removed in a separate step;
+   on an error the teacher stayed») instead of what happened to a person. Give the wording you would accept.»
+   The retellings go into `<name of the list>-retold.json` beside the list: `[{"line": "Было: …", "retold": "…"}]`, the exact
+   text. The script builds no page while a line has none, so a line reworded for any reason, also by the reader against the
+   code, comes back here.
 2. Take from its answer only the words that really have two readings in the product, and swap word for word, everywhere in the
    list. One or two words are added, never an explanation, a definition or a second sentence:
    - «список» → «список уведомлений», «список заданий», «список учеников», «список чатов»;
@@ -314,11 +320,14 @@ rewording:
 3. The same reader takes every sentence literally: what does the person do, and what do they see? A figure of speech is
    replaced by that action, at the same length: not «ученик может вернуться к датам отпуска» (as if by a time machine) but
    «ученик и позже увидит, по какое число одобрен отпуск».
-4. Then the reading against the code, on the final wording, and only after it the page and the link.
+4. Then the reading against the code, on the final wording. A line it changes goes through both readings again. Only then
+   the page and the link.
 
 Why: 2026-12-30 a list about notifications said «принятое заучивание остаётся в списке» in some twenty lines. The product
 also has a list of tasks, and the owner took it for a change of that list. The rule about words with two readings stood in
 section 3 already; the author had read it and saw nothing to complete. Each such word costs the owner a question.
+2026-12-31 a line passed the reading against the code and still could not be understood: it was true, but told the order of two
+saves. After that reading had reworded the list nobody had read it as a stranger, and the script had not asked for it.
 
 ## Before sending — check each item
 

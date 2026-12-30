@@ -277,7 +277,8 @@ rewording:
    the title of a topic) as if it were the only line you see. Name every noun and every "it" or "this" that could mean
    two things in the product, with both meanings and a wording that leaves one. Name every line after which you would ask
    "what is this about?". The title of the page and the lines above do not count as an explanation. Look words up in the
-   product's texts, not in the commits. Do not judge style.»
+   product's texts, not in the commits. Name every sentence that, taken
+   literally, says something else than it means. Do not judge style.»
 2. Take from its answer only the words that really have two readings in the product, and swap word for word, everywhere in the
    list. One or two words are added, never an explanation, a definition or a second sentence:
    - «список» → «список уведомлений», «список заданий», «список учеников», «список чатов»;
@@ -287,7 +288,10 @@ rewording:
      the app; «отключение», «отметка», «заявка», «решение» → whose and of what.
    The kind is read in the code, not guessed. «It is clear from the context» is not an answer. The list must stay as
    short as it was: when it grew by more than about 5 %, explanations have crept in; cut them.
-3. Only then the page is built and the link given.
+3. The same reader takes every sentence literally: what does the person do, and what do they see? A figure of speech is
+   replaced by that action, at the same length: not «ученик может вернуться к датам отпуска» (as if by a time machine) but
+   «ученик и позже увидит, по какое число одобрен отпуск».
+4. Only then the page is built and the link given.
 
 Why: 2026-12-30 a list about notifications said «принятое заучивание остаётся в списке» in some twenty lines. The product
 also has a list of tasks, and the owner took it for a change of that list. The rule about words with two readings stood in

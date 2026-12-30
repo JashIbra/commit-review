@@ -127,7 +127,8 @@ Read `reference-example.md` before writing a list. If anything below seems to sa
   - Take the level from the diff, not from the message. In doubt between two levels, the higher one. A commit split into
     several «hash · file» lines gets a mark on each line by what that line changes.
   - Mark all lines or none: the page builder refuses a half-marked list. It shows the meaning of the marks at the top of
-    the page and puts the highest mark of a topic beside the topic's title, so the title in the list carries no mark.
+    the page and draws under the topic's title a bar with one coloured segment per line, the highest risk first, so the title
+    in the list carries no mark. One dot for the whole topic misled the owner (2026-12-30): red for one line of eleven.
   - Mostly red means nothing: when more than about a third of the lines are red, look at each red one again.
   Why: 2026-12-30 the owner reviewed 70 lines and could not tell where to concentrate and what to run through.
 - No tables. Sub-bullets only for a real enumeration (the five sections, the steps of an example).

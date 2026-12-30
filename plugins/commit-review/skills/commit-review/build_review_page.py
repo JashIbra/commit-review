@@ -29,6 +29,9 @@ for raw_line in raw_lines:
         joined_lines[-1] += ' ' + stripped_line
     else:
         joined_lines.append(raw_line)
+# The marks of risk, the highest first, each with its meaning.
+RISKS = page_words['risks']
+RISK_PATTERN = '(' + '|'.join(map(re.escape, RISKS)) + r')\s+'
 review_items = []; tail_lines = []; current_item = None; current_commit = None
 for line in joined_lines:
     if not line: continue
@@ -46,14 +49,24 @@ for line in joined_lines:
         tail_lines.append(line); current_item = None; continue
     indent = len(line) - len(line.lstrip()); bullet_text = line.strip()[2:]
     if indent == 3:
-        if bullet_text.startswith('`'):
-            commit_heading, _, rest = bullet_text.partition(' — ')
-            current_commit = {'heading': commit_heading, 'lines': [rest] if rest else []}
+        risk_match = re.match(RISK_PATTERN, bullet_text)
+        commit_text = bullet_text[risk_match.end():] if risk_match else bullet_text
+        if commit_text.startswith('`'):
+            commit_heading, _, rest = commit_text.partition(' — ')
+            current_commit = {'risk': risk_match.group(1) if risk_match else None, 'heading': commit_heading, 'lines': [rest] if rest else []}
             current_item['commits'].append(current_commit)
         else:
             current_item['notes'].append(bullet_text); current_commit = None
     elif current_commit is not None:
         current_commit['lines'].append(bullet_text)
+all_commits = [commit for review_item in review_items for commit in review_item['commits']]
+unmarked_commits = [commit['heading'] for commit in all_commits if not commit['risk']]
+has_risk_marks = len(unmarked_commits) < len(all_commits)
+if has_risk_marks and unmarked_commits:
+    sys.exit('Some commits have a mark of risk and these have none:\n' + '\n'.join(unmarked_commits))
+def render_risk_mark(risk):
+    meaning = html.escape(RISKS[risk])
+    return f'<span class="risk" role="img" aria-label="{meaning}" title="{meaning}">{risk}</span>'
 LABELS = [page_words[key] for key in ('before', 'after', 'added', 'why', 'example')] + page_words['other_labels']
 COPY_TITLE = html.escape(page_words['copy'])
 def format_inline_markup(text):
@@ -78,6 +91,10 @@ for review_item in review_items:
     hash_buttons_html = ' '.join(f'<button class="hash" type="button" data-hash="{hash_text}" title="{COPY_TITLE}">{hash_text}</button>' for hash_text in review_item['hashes'])
     title_html = format_inline_markup(review_item['title'][0].upper() + review_item['title'][1:])
     hash_buttons_html += ''.join(f' <span class="chead"><code>{html.escape(file_name)}</code></span>' for file_name in review_item['files'])
+    risks_of_item = {commit['risk'] for commit in review_item['commits']}
+    highest_risk = next((risk for risk in RISKS if risk in risks_of_item), None)
+    if highest_risk:
+        title_html = render_risk_mark(highest_risk) + ' ' + title_html
     page_parts.append(f'''<section class="item" id="item-{review_item['number']}" data-key="{review_item['number']}">
 <header>
 <label class="tick"><input type="checkbox" id="check-{review_item['number']}"><span class="num">{review_item['number']}</span></label>
@@ -88,14 +105,15 @@ for review_item in review_items:
     for note in review_item['notes']:
         page_parts.append('<div class="note">' + render_labelled_paragraphs(note) + '</div>')
     for commit in review_item['commits']:
-        page_parts.append('<article class="commit"><div class="chead">' + format_inline_markup(commit['heading']) + '</div>' + '\n'.join(render_labelled_paragraphs(commit_line) for commit_line in commit['lines']) + '</article>')
+        page_parts.append('<article class="commit"><div class="chead">' + (render_risk_mark(commit['risk']) if commit['risk'] else '') + format_inline_markup(commit['heading']) + '</div>' + '\n'.join(render_labelled_paragraphs(commit_line) for commit_line in commit['lines']) + '</article>')
     page_parts.append('</div></section>')
 tail_html = ''.join('<p class="tail">' + format_inline_markup(tail_line) + '</p>' for tail_line in tail_lines)
 checked_progress_html = html.escape(page_words['checked_progress']).replace('{checked}', '<b id="done-count">0</b>').replace('{total}', str(len(review_items)))
+risk_legend_html = '<ul class="risks">' + ''.join(f'<li><span aria-hidden="true">{risk}</span> {html.escape(meaning)}</li>' for risk, meaning in RISKS.items()) + '</ul>' if has_risk_marks else ''
 button_words = json.dumps({key: page_words[key] for key in ('expand', 'collapse', 'done')}, ensure_ascii=False).replace('</', '<\\/')
 page = open(sys.argv[3], encoding='utf-8').read()
 for placeholder, replacement_html in {'LANG': page_words['lang'], 'DIR': page_words['dir'], 'COPYHINT': html.escape(page_words['copy_hint']),
-                          'CHECKEDPROGRESS': checked_progress_html, 'EXPANDALL': html.escape(page_words['expand_all']), 'BUTTONWORDS': button_words}.items():
+                          'CHECKEDPROGRESS': checked_progress_html, 'EXPANDALL': html.escape(page_words['expand_all']), 'RISKLEGEND': risk_legend_html, 'BUTTONWORDS': button_words}.items():
     page = page.replace(f'<!--{placeholder}-->', replacement_html)
 page = page.replace('<!--TITLE-->', sys.argv[4]).replace('<!--SUBTITLE-->', sys.argv[5]).replace('<!--STORAGEKEY-->', sys.argv[6]).replace('<!--ITEMS-->', '\n'.join(page_parts)).replace('<!--TAIL-->', tail_html)
 open(output_path, 'w', encoding='utf-8').write(page)

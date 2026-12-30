@@ -117,6 +117,17 @@ Read `reference-example.md` before writing a list. If anything below seems to sa
     every hash of the item. Several `[UI]` commits on the same screen go together in one `[UI]` item,
     one line per change at most.
   - When any item is marked, put one line above the list saying what `[UI]` means.
+- **Every commit line starts with its mark of risk**, before the hash: `* 🔴 `e5c046bc` · `File.cs:42``. The mark says how
+  carefully to read, by what breaks for people when the commit has a mistake:
+  - 🔴 high, read line by line: moved or deleted data, who may see or do what, two people changing the same thing at once.
+  - 🟡 medium, check the rule: who is told, when, how much, a limit, a counting rule.
+  - 🟢 low, skim: wording, looks, one more call of a rule already read in another line.
+  - Take the level from the diff, not from the message. In doubt between two levels, the higher one. A commit split into
+    several «hash · file» lines gets a mark on each line by what that line changes.
+  - Mark all lines or none: the page builder refuses a half-marked list. It shows the meaning of the marks at the top of
+    the page and puts the highest mark of a topic beside the topic's title, so the title in the list carries no mark.
+  - Mostly red means nothing: when more than about a third of the lines are red, look at each red one again.
+  Why: 2026-12-30 the owner reviewed 70 lines and could not tell where to concentrate and what to run through.
 - No tables. Sub-bullets only for a real enumeration (the five sections, the steps of an example).
 - The whole list reads in two or three minutes. If an item needs more than about five lines, it is
   carrying things that do not belong in it.
@@ -243,6 +254,7 @@ carries only what changed, never the whole list again unless he asks.
 - Is there a sentence about how the code does it rather than what the product does?
 - Is there a line that could be deleted without the reader losing a rule?
 - Is the example under the rule it explains?
+- Does every commit line carry its mark of risk, and is it the level the diff deserves?
 - Is every look-only item marked `[UI]`, and is every hash of a marked item really look-only?
 - Do all hashes of an item stand right after its number, and does every line of a several-commit item
   start with its own hash? Did a topic get split into one number per commit (it must not)?

@@ -19,7 +19,12 @@
     "expand_all": "Раскрыть все",
     "expand": "Раскрыть",
     "collapse": "Свернуть",
-    "done": "Готово"
+    "done": "Готово",
+    "risks": {
+      "🔴": "Высокий риск, читать построчно: перенос и удаление данных, доступ, одновременные действия.",
+      "🟡": "Средний риск, проверить правило: кому, когда и сколько.",
+      "🟢": "Низкий риск, пробежать глазами: тексты, внешний вид, мелкие правки."
+    }
   },
   "en": {
     "lang": "en",
@@ -37,6 +42,11 @@
     "expand_all": "Expand all",
     "expand": "Expand",
     "collapse": "Collapse",
-    "done": "Done"
+    "done": "Done",
+    "risks": {
+      "🔴": "High risk, read line by line: moved and deleted data, access, simultaneous actions.",
+      "🟡": "Medium risk, check the rule: who, when and how much.",
+      "🟢": "Low risk, skim: wording, looks, small edits."
+    }
   }
 }

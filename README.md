@@ -8,6 +8,7 @@ closing line. Made for reviewing a branch before a merge, and for reusing the wo
 - `/commit-review` reviews the current branch against `origin/develop`; a base branch or commit range can be given.
 - Topics group related commits; each commit line carries its hash, the file and the line numbers of its own diff.
 - Changes of an existing behaviour are told as «Было / Стало / Зачем»; new things as «Добавлено / Зачем».
+- Every commit line carries a mark of risk (🔴 read line by line, 🟡 check the rule, 🟢 skim), explained at the top of the page.
 - After the list is saved, the skill builds an HTML review page (`build_review_page.py`, `review_template.html`):
   a checkbox per topic, a ticked topic folds to its title, a counter of checked topics, a click on a hash copies it.
 - `reference-example.md` is the approved sample list; the skill copies its shape exactly. The sample is in Russian,

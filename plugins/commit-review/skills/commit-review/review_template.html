@@ -8,7 +8,8 @@
   --accent: #1f8a5b; --accent-soft: #e4f3ec; --was: #a14a2f; --was-soft: #f8ebe5;
   --add: #2b62b8; --add-soft: #e8effa; --why-soft: #eef0ee; --done-fg: #7b867f;
   --code-bg: #ffffff; --code-fg: #1d2420; --code-number: #87918b; --code-added: #e3f5e6; --code-added-strong: #b3e2bb; --code-removed: #fdebe9;
-  --code-removed-strong: #f6c3bd; --tok-keyword: #0033b3; --tok-string: #06701a; --tok-number: #1750eb; --tok-comment: #68716c;
+  --code-removed-strong: #f6c3bd; --tok-keyword: #0033b3; --tok-string: #06701a; --tok-number: #1750eb; --tok-comment: #68716c; --rider-keyword: #0f54d6; --rider-type: #6b2fba; --rider-method: #00734f; --rider-property: #007583; --rider-string: #7d5f36;
+  --rider-number: #ab2f6b; --rider-comment: #1f7500;
   --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
 }
@@ -17,13 +18,15 @@
   --accent: #58c592; --accent-soft: #1d3329; --was: #e59a80; --was-soft: #382219;
   --add: #8db4f0; --add-soft: #1b2a41; --why-soft: #242b27; --done-fg: #7d8982;
   --code-bg: #161a18; --code-fg: #d5dad7; --code-number: #7b8780; --code-added: #1c3525; --code-added-strong: #2d5c3d; --code-removed: #3d2321;
-  --code-removed-strong: #6d3632; --tok-keyword: #dd9a78; --tok-string: #7fc088; --tok-number: #5cc4ce; --tok-comment: #929b96; color-scheme: dark } }
+  --code-removed-strong: #6d3632; --tok-keyword: #dd9a78; --tok-string: #7fc088; --tok-number: #5cc4ce; --tok-comment: #929b96; --rider-keyword: #7fa3f0; --rider-type: #c191ff; --rider-method: #39cc9b; --rider-property: #66c3cc; --rider-string: #c9a26d;
+  --rider-number: #ed94c0; --rider-comment: #85c46c; color-scheme: dark } }
 :root[data-theme="dark"] {
   --bg: #121614; --surface: #1b211e; --fg: #e8ede9; --muted: #9aa69f; --line: #2c3530;
   --accent: #58c592; --accent-soft: #1d3329; --was: #e59a80; --was-soft: #382219;
   --add: #8db4f0; --add-soft: #1b2a41; --why-soft: #242b27; --done-fg: #7d8982;
   --code-bg: #161a18; --code-fg: #d5dad7; --code-number: #7b8780; --code-added: #1c3525; --code-added-strong: #2d5c3d; --code-removed: #3d2321;
-  --code-removed-strong: #6d3632; --tok-keyword: #dd9a78; --tok-string: #7fc088; --tok-number: #5cc4ce; --tok-comment: #929b96; color-scheme: dark }
+  --code-removed-strong: #6d3632; --tok-keyword: #dd9a78; --tok-string: #7fc088; --tok-number: #5cc4ce; --tok-comment: #929b96; --rider-keyword: #7fa3f0; --rider-type: #c191ff; --rider-method: #39cc9b; --rider-property: #66c3cc; --rider-string: #c9a26d;
+  --rider-number: #ed94c0; --rider-comment: #85c46c; color-scheme: dark }
 body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 15px; line-height: 1.55;
   padding-block: 20px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 main { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
@@ -86,6 +89,11 @@ h2 { font-size: 16px; font-weight: 600; margin: 0; text-wrap: balance; }
 .code-box .added .changed { background: var(--code-added-strong); border-radius: 2px; }
 .code-box .removed .changed { background: var(--code-removed-strong); border-radius: 2px; }
 .code-box .gap td { color: var(--code-number); padding: 0 12px; background: var(--why-soft); user-select: none; }
+/* Kotlin and the rest look as in Android Studio, C# as in Rider. */
+.rider { --tok-keyword: var(--rider-keyword); --tok-string: var(--rider-string); --tok-number: var(--rider-number); --tok-comment: var(--rider-comment); }
+.tok-type { color: var(--rider-type); }
+.tok-method { color: var(--rider-method); }
+.tok-property { color: var(--rider-property); }
 .tok-keyword { color: var(--tok-keyword); }
 .tok-string { color: var(--tok-string); }
 .tok-number { color: var(--tok-number); }

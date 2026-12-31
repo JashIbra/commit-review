@@ -4,26 +4,59 @@ CONTEXT_LINES = 3
 # A changed block that touches the named lines is shown whole, as in an IDE; a longer one is cut here, so a rewritten file does not fill the page.
 MAX_LINES_OF_TOUCHED_BLOCK = 40
 KEYWORDS = frozenset('''abstract actual as async await base bool break by byte case catch char checked class companion const constructor continue data decimal
-default def delegate do double elif else enum event except expect explicit export extends extern false final finally fixed float for foreach from fun func function get global
-goto guard if implements implicit import in inline inout int interface internal is lateinit lazy let lock long namespace new nil nonlocal not null object open operator or and
+default def delegate do dynamic double elif else enum event except expect explicit export extends extern false final finally fixed float for foreach from fun func function get global
+goto guard if implements implicit import in inline inout int interface internal is lateinit lazy let lock long nameof namespace new nil nonlocal not null object open operator or and
 out override package params pass private protected protocol public readonly record ref required return sbyte sealed self set short sizeof static string struct super suspend
 switch this throw throws true try type typealias typeof uint ulong unchecked unsafe use using val var virtual void volatile when where while with yield None True False'''.split())
 # Only in capitals: in lower case «group» or «key» are ordinary names.
 SQL_KEYWORDS = frozenset('''select insert update delete into values create table index alter drop add column on join left inner order group having unique references primary key from where set and or not null in is as on'''.upper().split())
 TOKEN_PATTERN = re.compile(r'''(?P<comment>//.*|/\*.*?(?:\*/|$)|^\s*\*(?:\s.*|/)?$|^\s*\#(?!\[).*)|(?P<string>[$@]*"(?:\\.|[^"\\])*"?|'(?:\\.|[^'\\])*')|(?P<number>\b\d[\w.]*\b)|(?P<word>[A-Za-z_]\w*)''')
-def read_token_kinds(code_line):
+def find_csharp_name_kind(code_line, name):
+    """The kind of a name that is not a keyword, by its spelling and its neighbours: C# writes types, methods and properties with a capital."""
+    text_before, text_after = code_line[:name.start()], code_line[name.end():]
+    if re.match(r'_[a-z]', name.group()):
+        return 'property'
+    if not name.group()[0].isupper():
+        return None
+    is_created_or_declared = re.search(r'\b(?:new|class|record|struct|interface|enum)\s+(?:[\w.]+\.)?$', text_before)
+    if is_created_or_declared:
+        return 'type'
+    if re.match(r'(?:<[\w<>,.?\[\] ]*>)?\(', text_after):
+        return 'method'
+    is_member = text_before.endswith('.') or re.match(r'\s*(?:=(?![=>])|\{ get\b)', text_after)
+    return 'property' if is_member else 'type'
+MULTILINE_QUOTES = '"""'
+def find_lines_starting_in_text(diff_lines):
+    """The positions of the lines that begin inside a text of several lines, followed apart in the old and in the new file."""
+    positions = set()
+    is_text_open = {'-': False, '+': False}
+    for position, (sign, _, _, code_line) in enumerate(diff_lines):
+        sides = '-+' if sign == ' ' else sign
+        if is_text_open[sides[-1]]:
+            positions.add(position)
+        if code_line.count(MULTILINE_QUOTES) % 2:
+            for side in sides:
+                is_text_open[side] = not is_text_open[side]
+    return positions
+def read_token_kinds(code_line, is_csharp, starts_in_text):
     """For every character of the line: the kind of the token it belongs to, or None."""
     token_kinds = [None] * len(code_line)
-    for token in TOKEN_PATTERN.finditer(code_line):
+    code_start = 0
+    if starts_in_text:
+        closing_quotes = code_line.find(MULTILINE_QUOTES)
+        code_start = len(code_line) if closing_quotes < 0 else closing_quotes + len(MULTILINE_QUOTES)
+        token_kinds[:code_start] = ['string'] * code_start
+    for token in TOKEN_PATTERN.finditer(code_line, code_start):
         kind = token.lastgroup
         if kind == 'word':
             if token.group() not in KEYWORDS and token.group() not in SQL_KEYWORDS:
-                continue
-            kind = 'keyword'
+                kind = find_csharp_name_kind(code_line, token) if is_csharp else None
+            else:
+                kind = 'keyword'
         token_kinds[token.start():token.end()] = [kind] * (token.end() - token.start())
     return token_kinds
-def render_code_line(code_line, changed_characters=frozenset()):
-    token_kinds = read_token_kinds(code_line)
+def render_code_line(code_line, changed_characters, is_csharp, starts_in_text):
+    token_kinds = read_token_kinds(code_line, is_csharp, starts_in_text)
     spans, start = [], 0
     def describe(position):
         return token_kinds[position], position in changed_characters
@@ -114,6 +147,8 @@ def render_file_code(repository_path, commit_hash, file_name, line_ranges):
     changed_characters_by_position = find_changed_characters(diff_lines)
     shown_texts = [diff_lines[position][3] for position in shown_positions if diff_lines[position][3].strip()]
     shared_indent = min((len(text) - len(text.lstrip(' ')) for text in shown_texts), default=0)
+    is_csharp = file_name.endswith('.cs')
+    lines_starting_in_text = find_lines_starting_in_text(diff_lines)
     rows, previous_position = [], None
     for position in shown_positions:
         sign, old_number, new_number, code_line = diff_lines[position]
@@ -125,8 +160,9 @@ def render_file_code(repository_path, commit_hash, file_name, line_ranges):
         own_indent = len(code_line) - len(code_line.lstrip(' '))
         row_class = {'+': 'added', '-': 'removed'}.get(sign, 'same')
         rows.append(f'<tr class="{row_class}"><td class="line-number">{old_number or ""}</td><td class="line-number">{new_number or ""}</td>'
-                    f'<td class="sign">{sign.strip()}</td><td class="code-line" style="--indent:{own_indent}">{render_code_line(code_line, changed_characters)}</td></tr>')
-    return f'<div class="code-box" dir="ltr"><table>{"".join(rows)}</table></div>'
+                    f'<td class="sign">{sign.strip()}</td><td class="code-line" style="--indent:{own_indent}">{render_code_line(code_line, changed_characters, is_csharp, position in lines_starting_in_text)}</td></tr>')
+    colour_scheme = 'code-box rider' if is_csharp else 'code-box'
+    return f'<div class="{colour_scheme}" dir="ltr"><table>{"".join(rows)}</table></div>'
 def render_commit_code(repository_path, commit_heading):
     """The code of every «hash · files with lines» of a commit line, and the addresses at which the commit has nothing to show."""
     commit_hash = re.search(r'`([0-9a-f]{7,12})`', commit_heading).group(1)

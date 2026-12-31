@@ -266,7 +266,7 @@ title line (a «Раскрыть» button opens it again), a counter shows how m
 Every commit inside a topic has a small checkbox of its own: ticked, it folds to its address line, so the reader sees at once
 where he stopped. Ticking all commits does not tick the topic.
 Under each commit stands «Показать код», folded: it opens the named lines of that commit in place, coloured as an IDE shows a
-commit (removed, added, the changed part of a line, keywords, both line numbers), with three lines around them. The code is taken
+commit, C# in the colours of Rider and the rest in those of Android Studio (removed, added, the changed part of a line, keywords, both line numbers), with three lines around them. The code is taken
 from `git show` by the addresses of the list, so a wrong file or line number stops the build. Always pass the folder of the
 repository; the page then holds source code and stays private to the owner.
 After saving the list, build and publish that page:

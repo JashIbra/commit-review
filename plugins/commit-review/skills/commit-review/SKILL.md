@@ -253,6 +253,8 @@ commits of the branch are not described yet, end the list with one line naming t
 
 The owner reviews on a page, not in the chat: each topic has a checkbox he ticks himself, a ticked topic folds to its
 title line (a «Раскрыть» button opens it again), a counter shows how many topics are checked, a click on a hash copies it.
+Every commit inside a topic has a small checkbox of its own: ticked, it folds to its address line, so the reader sees at once
+where he stopped. Ticking all commits does not tick the topic.
 After saving the list, build and publish that page:
 
 ```bash

@@ -56,6 +56,11 @@ h2 { font-size: 16px; font-weight: 600; margin: 0; text-wrap: balance; }
 /* Everything inside one topic belongs together: no divider and no separate box, only space between the commits. */
 .commit { padding-top: 8px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .chead { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; }
+.commit-read { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; margin: 0 4px 0 0; flex: none; }
+/* A commit that was read keeps only its address line, so the eye goes to the first one that was not. */
+.commit.read:not(.open) > :not(.chead) { display: none; }
+.commit.read:not(.open) .chead { opacity: .6; }
+.commit-toggle { margin-inline-start: auto; }
 code { font-family: var(--mono); font-size: 12.5px; overflow-wrap: anywhere; }
 p { margin: 0; overflow-wrap: anywhere; }
 .row { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 10px; align-items: baseline; }
@@ -123,6 +128,24 @@ p { margin: 0; overflow-wrap: anywhere; }
     });
     reviewItem.querySelector('.body').appendChild(doneButton);
   }
+  // The tick of one commit says only that it was read; the topic itself is ticked by the reader.
+  Array.prototype.forEach.call(document.querySelectorAll('.commit'), function (commit) {
+    var commitKey = commit.dataset.key, readBox = commit.querySelector('.commit-read'), toggleButton = commit.querySelector('.commit-toggle');
+    function renderCommit() {
+      var isRead = !!checkedByItemKey[commitKey], isOpen = commit.classList.contains('open');
+      commit.classList.toggle('read', isRead);
+      readBox.checked = isRead;
+      toggleButton.hidden = !isRead;
+      toggleButton.textContent = isOpen ? buttonWords.collapse : buttonWords.expand;
+    }
+    readBox.addEventListener('change', function () {
+      checkedByItemKey[commitKey] = readBox.checked;
+      commit.classList.remove('open');
+      saveChecked(); renderCommit();
+    });
+    toggleButton.addEventListener('click', function () { commit.classList.toggle('open'); renderCommit(); });
+    renderCommit();
+  });
   reviewItems.forEach(function (reviewItem) {
     addDoneButton(reviewItem);
     reviewItem.querySelector('input').addEventListener('change', function (event) {

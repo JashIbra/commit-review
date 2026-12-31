@@ -20,6 +20,7 @@
     "expand": "Раскрыть",
     "collapse": "Свернуть",
     "done": "Готово",
+    "read": "Прочитано",
     "risks": {
       "🔴": "Особое внимание: ошибка нанесёт большой урон, например пропадут данные или их увидит чужой человек.",
       "🟡": "Среднее влияние: ошибку люди заметят, но данные останутся целы.",
@@ -71,6 +72,7 @@
     "expand": "Expand",
     "collapse": "Collapse",
     "done": "Done",
+    "read": "Read",
     "risks": {
       "🔴": "Special attention: a mistake does great damage, for example data is lost or a stranger sees it.",
       "🟡": "Medium impact: people notice a mistake, but no data is lost.",

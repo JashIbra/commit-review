@@ -165,6 +165,17 @@ def render_labelled_paragraphs(text):
         css_class = {page_words['before']: 'was', page_words['after']: 'now', page_words['added']: 'add'}.get(label, 'why')
         paragraphs.append(f'<p class="row"><span class="lab {css_class}">{label}</span><span class="txt">{format_inline_markup(body_text)}</span></p>')
     return '\n'.join(paragraphs)
+commit_keys = set()
+def create_commit_key(commit_heading):
+    """The place where the tick of a commit is kept: its hashes and files without the line numbers, which move when the list is corrected."""
+    address = re.sub(r':[0-9,-]+`', '`', commit_heading)
+    commit_key, occurrence = f'commit {address}', 1
+    while commit_key in commit_keys:
+        occurrence += 1
+        commit_key = f'commit {address} {occurrence}'
+    commit_keys.add(commit_key)
+    return commit_key
+READ_LABEL = html.escape(page_words['read'])
 page_parts = []
 for review_item in review_items:
     hash_buttons_html = ' '.join(f'<button class="hash" type="button" data-hash="{hash_text}" title="{COPY_TITLE}">{hash_text}</button>' for hash_text in review_item['hashes'])
@@ -182,7 +193,7 @@ for review_item in review_items:
     for note in review_item['notes']:
         page_parts.append('<div class="note">' + render_labelled_paragraphs(note) + '</div>')
     for commit in review_item['commits']:
-        page_parts.append('<article class="commit"><div class="chead">' + (render_risk_mark(commit['risk']) if commit['risk'] else '') + format_inline_markup(commit['heading']) + '</div>' + '\n'.join(render_labelled_paragraphs(commit_line) for commit_line in commit['lines']) + '</article>')
+        page_parts.append(f'<article class="commit" data-key="{html.escape(create_commit_key(commit["heading"]))}"><div class="chead"><input class="commit-read" type="checkbox" aria-label="{READ_LABEL}" title="{READ_LABEL}">' + (render_risk_mark(commit['risk']) if commit['risk'] else '') + format_inline_markup(commit['heading']) + '<button class="linkbtn commit-toggle" type="button" hidden></button></div>' + '\n'.join(render_labelled_paragraphs(commit_line) for commit_line in commit['lines']) + '</article>')
     page_parts.append('</div></section>')
 tail_html = ''.join('<p class="tail">' + format_inline_markup(tail_line) + '</p>' for tail_line in tail_lines)
 checked_progress_html = html.escape(page_words['checked_progress']).replace('{checked}', '<b id="done-count">0</b>').replace('{total}', str(len(review_items)))

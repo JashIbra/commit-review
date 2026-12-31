@@ -18,6 +18,11 @@ paths. With no arguments: the current branch against `origin/develop`.
 **Would someone who has never worked on this feature understand it at the first reading?** The owner built the feature long
 ago or not at all, and does not remember how it works. If he has to stop, the line is wrong, however true it is.
 
+- **The reader is a programmer who does not know this project.** The established terms of the trade, in the language of the
+  list, are used and not explained: индекс, миграция, транзакция, очередь, фоновая задача, сокет, пуш, запрос, кэш, версия.
+  A home-made word in place of a term («указатель» for an index, «фоновая работа» for a background task, «просьба» for a row
+  in a queue) confuses more than the term. Unknown to the reader, and so told in plain words, are the inner parts of this
+  project and names from its code.
 - Each line is a small scene: who did what, and what that person then got or saw. Short sentences, one event in each, at most
   three. When the scene does not fit, leave out what is secondary, never the person or the action.
 - A line stops the reader for one of three reasons; look for each before sending: the one who acts is not named; a word means
@@ -206,6 +211,11 @@ Read `reference-example.md` before writing a list. If anything below seems to sa
   rule it shows, never two rules later: «учитель работает с 9:00 до 18:00, ученик выполнил задание в
   17:00, учитель проверил назавтра в 10:00. Засчитано 2 часа, а не 17». Two people compared
   («первый молчит, второй ответил в 01:00») explain a rule better than a definition.
+- **Where the change takes effect is said in the sentence itself.** From a line the reader must know what the changed code
+  does: writes to the database, tells an open app so that the screen changes by itself, sends a push, or answers a request.
+  When the code only leaves a note that another part acts on, the line says both: «Строка 91 только записывает в базу
+  данных, что …; … потом создаёт фоновая задача». Said inside the sentence, never as a heading or a tag.
+  Why: 2027-01-01 «мама получает чат с новым учителем» left the owner guessing whether the screen or the database changes.
 - **Defaults and limits as numbers:** «от 1 до 24, по умолчанию 6».
 - **Say precisely what is counted and what is added**, so two true lines do not read as a
   contradiction («каждая проверка идёт в статистику» next to «ночные часы не прибавляются» needs
@@ -312,7 +322,8 @@ head. The owner opens ONE commit and knows only the whole product. So another re
 rewording:
 
 1. Launch a fresh agent (a cheap model is enough) with the path of the list and this order, and nothing about the branch:
-   «You use the app and have never seen this feature, nor how anything works inside. Nobody will explain it to you. Read every line («Было», «Стало», «Добавлено», «Зачем»,
+   «You are a programmer: you know the common terms of the trade (index, migration, queue, socket), but you have never seen this feature, this project's
+   server, nor how anything works inside. Nobody will explain it to you. Read every line («Было», «Стало», «Добавлено», «Зачем»,
    the title of a topic) as if it were the only line you see. Name every noun and every "it" or "this" that could mean
    two things in the product, with both meanings and a wording that leaves one. Name every line after which you would ask
    "what is this about?". The title of the page and the lines above do not count as an explanation. Look words up in the

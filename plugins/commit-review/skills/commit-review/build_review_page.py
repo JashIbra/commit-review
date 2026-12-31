@@ -49,25 +49,56 @@ def refuse_lines_without_facts():
         sys.exit(f'NO PAGE: {len(unchecked_claims)} lines were not checked against the code (section '
                  f'"The reading against the code"), records expected in {facts_path}:\n' + '\n'.join(unchecked_claims))
 refuse_lines_without_facts()
+RETELLING_FIELDS = ('who', 'does', 'gets', 'misreading', 'retold', 'reader', 'worded_by')
+# Four words in a row are a copied phrase; three are often just the name of a thing («список уведомлений учителя»).
+COPIED_WORDS_IN_A_ROW = 4
+def find_copied_phrase(line, retelling):
+    """The first phrase the retelling takes over from the line. Names in quotes are the product's own and may repeat."""
+    line_words, retelling_words = (
+        re.findall(r'\w+', re.sub(r'«[^»]*»', ' ', text).lower()) for text in (line, retelling))
+    def list_phrases(words):
+        return [tuple(words[start:start + COPIED_WORDS_IN_A_ROW]) for start in range(len(words) - COPIED_WORDS_IN_A_ROW + 1)]
+    phrases_of_line = set(list_phrases(line_words))
+    return next((' '.join(phrase) for phrase in list_phrases(retelling_words) if phrase in phrases_of_line), None)
+def find_pointer_word(claim):
+    """The first word that only points at something said elsewhere: the reader has to go and look for what it means."""
+    text = re.sub(r'«[^»]*»', ' ', claim).lower()
+    return next((word for word in page_words.get('pointer_words', []) if re.search(rf'\b{re.escape(word)}\b', text)), None)
+def explain_refused_retelling(claim, record):
+    if record is None:
+        return 'nobody retold it'
+    if record.get('passed_by_owner'):
+        return None
+    empty_fields = [field for field in RETELLING_FIELDS if not str(record.get(field) or '').strip()]
+    if empty_fields:
+        return 'no answer to: ' + ', '.join(empty_fields)
+    if record['reader'] == record['worded_by']:
+        return 'read by the one who worded it'
+    pointer_word = find_pointer_word(claim)
+    if pointer_word:
+        return f'"{pointer_word}" points at something said elsewhere: name the thing'
+    copied_phrase = find_copied_phrase(claim, record['retold'])
+    return f'the retelling repeats the line: "{copied_phrase}"' if copied_phrase else None
 def refuse_lines_nobody_retold():
-    """No page while a line has no retelling by the reader who does not know the branch.
+    """No page while a line was not understood by a reader who does not know the branch.
 
-    True and understandable are two things: the reader against the code passes a true line that nobody can follow.
+    True and understandable are two things: the reader against the code passes a true line that nobody can follow. A retelling
+    in the words of the line, or by the one who worded it, hides the gap instead of finding it.
     """
     retellings_path = os.path.splitext(source_path)[0] + '-retold.json'
-    retelling_by_line = {}
+    record_by_line = {}
     if os.path.isfile(retellings_path):
         with open(retellings_path, encoding='utf-8') as retellings_file:
-            retelling_by_line = {record['line']: record.get('retold') for record in json.load(retellings_file)}
+            record_by_line = {record['line']: record for record in json.load(retellings_file)}
     labels = tuple(f"{page_words[key]}:" for key in ('before', 'after', 'added'))
     claims = [line.strip()[2:].strip() for line in joined_lines if line.strip().startswith('* ')]
-    lines_nobody_retold = [
-        claim for claim in claims
-        if claim.startswith(labels) and not str(retelling_by_line.get(claim) or '').strip()
+    refusals = [
+        f'{refusal} | {claim}' for claim in claims if claim.startswith(labels)
+        and (refusal := explain_refused_retelling(claim, record_by_line.get(claim)))
     ]
-    if lines_nobody_retold:
-        sys.exit(f'NO PAGE: {len(lines_nobody_retold)} lines were not retold by the stranger (section '
-                 f'"The stranger\'s reading"), retellings expected in {retellings_path}:\n' + '\n'.join(lines_nobody_retold))
+    if refusals:
+        sys.exit(f'NO PAGE: {len(refusals)} lines did not pass the stranger (section "The stranger\'s reading"), '
+                 f'answers expected in {retellings_path}:\n' + '\n'.join(refusals))
 refuse_lines_nobody_retold()
 # The marks of risk, the highest first, each with its meaning.
 RISKS = page_words['risks']

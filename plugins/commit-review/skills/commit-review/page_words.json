@@ -24,7 +24,35 @@
       "🔴": "Особое внимание: ошибка нанесёт большой урон, например пропадут данные или их увидит чужой человек.",
       "🟡": "Среднее влияние: ошибку люди заметят, но данные останутся целы.",
       "🟢": "Малое влияние: ошибка почти ничего не испортит."
-    }
+    },
+    "pointer_words": [
+      "так же",
+      "то же",
+      "тоже",
+      "тогда",
+      "это",
+      "этот",
+      "эта",
+      "эти",
+      "этого",
+      "этом",
+      "этому",
+      "такой",
+      "такая",
+      "такое",
+      "такие",
+      "такого",
+      "таком",
+      "он",
+      "она",
+      "они",
+      "ему",
+      "ей",
+      "им",
+      "его",
+      "её",
+      "их"
+    ]
   },
   "en": {
     "lang": "en",
@@ -47,6 +75,22 @@
       "🔴": "Special attention: a mistake does great damage, for example data is lost or a stranger sees it.",
       "🟡": "Medium impact: people notice a mistake, but no data is lost.",
       "🟢": "Small impact: a mistake spoils almost nothing."
-    }
+    },
+    "pointer_words": [
+      "likewise",
+      "the same",
+      "too",
+      "then",
+      "this",
+      "these",
+      "that case",
+      "such",
+      "it",
+      "he",
+      "she",
+      "they",
+      "him",
+      "them"
+    ]
   }
 }

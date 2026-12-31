@@ -13,6 +13,20 @@ person writes to you in; the examples below are in Russian, their fixed words ex
 Arguments, all optional: a base branch (default `origin/develop`), a commit range, extra repository
 paths. With no arguments: the current branch against `origin/develop`.
 
+## The one measure of every line
+
+**Would someone who has never worked on this feature understand it at the first reading?** The owner built the feature long
+ago or not at all, and does not remember how it works. If he has to stop, the line is wrong, however true it is.
+
+- Each line is a small scene: who did what, and what that person then got or saw. Short sentences, one event in each, at most
+  three. When the scene does not fit, leave out what is secondary, never the person or the action.
+- A line stops the reader for one of three reasons; look for each before sending: the one who acts is not named; a word means
+  something else to him; the steps of the server are told instead of what happened to a person.
+- A question about how the product works means that the line was understood: answer it and do not touch the line. Only «I do not
+  understand what this is about» is a complaint about the text.
+- A line he has read and not complained about has passed and is not reworded any more. Its record is
+  `{"line": "…", "passed_by_owner": "<date>"}`.
+
 ## The reference — follow it exactly
 
 `reference-example.md` in this folder is the owner's approved list (2026-11-12, backend of
@@ -296,18 +310,29 @@ head. The owner opens ONE commit and knows only the whole product. So another re
 rewording:
 
 1. Launch a fresh agent (a cheap model is enough) with the path of the list and this order, and nothing about the branch:
-   «You know the whole product and not what this branch is about. Read every line («Было», «Стало», «Добавлено», «Зачем»,
+   «You use the app and have never seen this feature, nor how anything works inside. Nobody will explain it to you. Read every line («Было», «Стало», «Добавлено», «Зачем»,
    the title of a topic) as if it were the only line you see. Name every noun and every "it" or "this" that could mean
    two things in the product, with both meanings and a wording that leaves one. Name every line after which you would ask
    "what is this about?". The title of the page and the lines above do not count as an explanation. Look words up in the
    product's texts, not in the commits. Name every sentence that, taken
-   literally, says something else than it means. Then retell every «Было», «Стало» and «Добавлено» as a story: who did what,
-   and what did that person get or see? Use only the line. Refuse a line you cannot retell so, one you had to read twice, and
-   one that tells the order of the server's steps («first the school was changed, the teacher was removed in a separate step;
-   on an error the teacher stayed») instead of what happened to a person. Give the wording you would accept.»
-   The retellings go into `<name of the list>-retold.json` beside the list: `[{"line": "Было: …", "retold": "…"}]`, the exact
-   text. The script builds no page while a line has none, so a line reworded for any reason, also by the reader against the
-   code, comes back here.
+   literally, says something else than it means. Then answer for every «Было», «Стало» and «Добавлено»,
+   from the line alone:
+   - `who`: who starts it? A person with a role, or the server and what sets it off. No answer in the line: refuse.
+   - `does`: what exactly does that one do, as an action one could film? No such action in the line: refuse.
+   - `gets`: what does which person get, see or lose?
+   - `misreading`: the most natural wrong picture a person could take from the line. When the line does not rule it out, refuse. «none» only after you have looked for one.
+   - `retold`: the whole in your own words. Repeating the line's words is not a retelling; what you can only repeat, you have
+     not understood: refuse.
+   Refuse also a line you had to read twice, and one that tells the order of the server's steps instead of what happened to a person. Do not guess to be helpful: a
+   gap you can fill from your own cleverness is a gap for the owner. Give the wording you would accept.»
+   The answers go into `<name of the list>-retold.json` beside the list: `[{"line": "Было: …", "who": "…", "does": "…",
+   "gets": "…", "misreading": "…", "retold": "…", "reader": "reader-1", "worded_by": "author"}]`, the exact text. The script
+   builds no page while a line has none, while a field is empty, while a retelling repeats four words of the line in a row,
+   or while `reader` and `worded_by` are the same.
+   **Nobody reads their own wording.** A line that takes the wording of a reader goes to a fresh agent, never back to that
+   reader. A line reworded for any reason, also by the reader against the code, comes back here.
+   **No word that only points elsewhere** («так же», «тогда», «это», «он»; the list per language is `pointer_words` in
+   `page_words.json`): the thing is named again, even when the repeat looks clumsy. The script refuses such a line.
 2. Take from its answer only the words that really have two readings in the product, and swap word for word, everywhere in the
    list. One or two words are added, never an explanation, a definition or a second sentence:
    - «список» → «список уведомлений», «список заданий», «список учеников», «список чатов»;
@@ -326,8 +351,9 @@ rewording:
 Why: 2026-12-30 a list about notifications said «принятое заучивание остаётся в списке» in some twenty lines. The product
 also has a list of tasks, and the owner took it for a change of that list. The rule about words with two readings stood in
 section 3 already; the author had read it and saw nothing to complete. Each such word costs the owner a question.
-2026-12-31 a line passed the reading against the code and still could not be understood: it was true, but told the order of two
-saves. After that reading had reworded the list nobody had read it as a stranger, and the script had not asked for it.
+2026-12-31 true lines still could not be understood: nobody had read them as a stranger after the reading against the code had
+reworded them. Then a reader passed a line by repeating its words, and that wording was the reader's own. Hence the questions
+above, the ban on copied phrases and the second reader.
 
 ## Before sending — check each item
 

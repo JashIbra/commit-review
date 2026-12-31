@@ -265,12 +265,16 @@ The owner reviews on a page, not in the chat: each topic has a checkbox he ticks
 title line (a «Раскрыть» button opens it again), a counter shows how many topics are checked, a click on a hash copies it.
 Every commit inside a topic has a small checkbox of its own: ticked, it folds to its address line, so the reader sees at once
 where he stopped. Ticking all commits does not tick the topic.
+Under each commit stands «Показать код», folded: it opens the named lines of that commit in place, coloured as an IDE shows a
+commit (removed, added, the changed part of a line, keywords, both line numbers), with three lines around them. The code is taken
+from `git show` by the addresses of the list, so a wrong file or line number stops the build. Always pass the folder of the
+repository; the page then holds source code and stays private to the owner.
 After saving the list, build and publish that page:
 
 ```bash
 python3 ~/.claude/skills/commit-review/build_review_page.py <list.md> <scratchpad>/commit-review.html \
   ~/.claude/skills/commit-review/review_template.html "<Ревью бэкенда: тема ветки>" \
-  "Ветка <code>branch</code> в <code>repo</code>." "review-<repo>-<branch>" <language>
+  "Ветка <code>branch</code> в <code>repo</code>." "review-<repo>-<branch>" <language> <folder of the repository>
 ```
 
 `<language>` is the language of the list: `ru` and `en` are in `page_words.json` beside the script. For any other language

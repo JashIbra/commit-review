@@ -2,25 +2,31 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: one narrow column of review items; a checked item folds to its title line. */
+/* Layout: one column of review items, as wide as a line of code; the text in it keeps a readable width. A checked item folds to its title line. */
 :root {
   --bg: #f5f6f4; --surface: #ffffff; --fg: #1d2420; --muted: #5f6b64; --line: #dfe4df;
   --accent: #1f8a5b; --accent-soft: #e4f3ec; --was: #a14a2f; --was-soft: #f8ebe5;
   --add: #2b62b8; --add-soft: #e8effa; --why-soft: #eef0ee; --done-fg: #7b867f;
+  --code-bg: #ffffff; --code-fg: #1d2420; --code-number: #87918b; --code-added: #e3f5e6; --code-added-strong: #b3e2bb; --code-removed: #fdebe9;
+  --code-removed-strong: #f6c3bd; --tok-keyword: #0033b3; --tok-string: #06701a; --tok-number: #1750eb; --tok-comment: #68716c;
   --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #121614; --surface: #1b211e; --fg: #e8ede9; --muted: #9aa69f; --line: #2c3530;
   --accent: #58c592; --accent-soft: #1d3329; --was: #e59a80; --was-soft: #382219;
-  --add: #8db4f0; --add-soft: #1b2a41; --why-soft: #242b27; --done-fg: #7d8982; color-scheme: dark } }
+  --add: #8db4f0; --add-soft: #1b2a41; --why-soft: #242b27; --done-fg: #7d8982;
+  --code-bg: #161a18; --code-fg: #d5dad7; --code-number: #7b8780; --code-added: #1c3525; --code-added-strong: #2d5c3d; --code-removed: #3d2321;
+  --code-removed-strong: #6d3632; --tok-keyword: #dd9a78; --tok-string: #7fc088; --tok-number: #5cc4ce; --tok-comment: #929b96; color-scheme: dark } }
 :root[data-theme="dark"] {
   --bg: #121614; --surface: #1b211e; --fg: #e8ede9; --muted: #9aa69f; --line: #2c3530;
   --accent: #58c592; --accent-soft: #1d3329; --was: #e59a80; --was-soft: #382219;
-  --add: #8db4f0; --add-soft: #1b2a41; --why-soft: #242b27; --done-fg: #7d8982; color-scheme: dark }
+  --add: #8db4f0; --add-soft: #1b2a41; --why-soft: #242b27; --done-fg: #7d8982;
+  --code-bg: #161a18; --code-fg: #d5dad7; --code-number: #7b8780; --code-added: #1c3525; --code-added-strong: #2d5c3d; --code-removed: #3d2321;
+  --code-removed-strong: #6d3632; --tok-keyword: #dd9a78; --tok-string: #7fc088; --tok-number: #5cc4ce; --tok-comment: #929b96; color-scheme: dark }
 body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 15px; line-height: 1.55;
   padding-block: 20px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-main { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+main { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
 .top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; padding-bottom: 4px; }
 h1 { font-size: 20px; font-weight: 600; margin: 0; text-wrap: balance; }
 .sub { color: var(--muted); font-size: 13px; margin: 2px 0 0; }
@@ -61,9 +67,33 @@ h2 { font-size: 16px; font-weight: 600; margin: 0; text-wrap: balance; }
 .commit.read:not(.open) > :not(.chead) { display: none; }
 .commit.read:not(.open) .chead { opacity: .6; }
 .commit-toggle { margin-inline-start: auto; }
+.commit-code { min-width: 0; }
+.commit-code summary { display: inline-block; list-style: none; border: 1px solid var(--line); border-radius: 8px; color: var(--accent); font-size: 13px;
+  padding: 3px 12px; cursor: pointer; }
+.commit-code summary::-webkit-details-marker { display: none; }
+.commit-code summary:hover { border-color: var(--accent); }
+.commit-code[open] .when-closed, .commit-code:not([open]) .when-open { display: none; }
+.code-file { font-family: var(--mono); font-size: 12.5px; color: var(--muted); margin: 10px 0 4px; }
+.code-box { overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: var(--code-bg); }
+.code-box table { border-collapse: collapse; width: 100%; font-family: var(--mono); font-size: 12px; line-height: 1.6; color: var(--code-fg); font-variant-ligatures: none; }
+.code-box td { padding: 0; vertical-align: top; }
+.code-box .line-number { color: var(--code-number); text-align: right; padding: 0 6px; width: 1%; min-width: 32px; white-space: nowrap; user-select: none; font-variant-numeric: tabular-nums; }
+.code-box .sign { padding: 0 4px; width: 12px; user-select: none; color: var(--code-number); }
+/* A long line goes on below, deeper than its own indent, so nothing is scrolled sideways. */
+.code-box .code-line { white-space: pre-wrap; overflow-wrap: anywhere; padding: 0 16px 0 calc(var(--indent) * 1ch + 4ch); text-indent: calc(var(--indent) * -1ch - 4ch); }
+.code-box .added { background: var(--code-added); }
+.code-box .removed { background: var(--code-removed); }
+.code-box .added .changed { background: var(--code-added-strong); border-radius: 2px; }
+.code-box .removed .changed { background: var(--code-removed-strong); border-radius: 2px; }
+.code-box .gap td { color: var(--code-number); padding: 0 12px; background: var(--why-soft); user-select: none; }
+.tok-keyword { color: var(--tok-keyword); }
+.tok-string { color: var(--tok-string); }
+.tok-number { color: var(--tok-number); }
+.tok-comment { color: var(--tok-comment); font-style: italic; }
 code { font-family: var(--mono); font-size: 12.5px; overflow-wrap: anywhere; }
 p { margin: 0; overflow-wrap: anywhere; }
 .row { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 10px; align-items: baseline; }
+.txt, .note { max-width: 72ch; }
 .lab { font-size: 12px; font-weight: 600; border-radius: 6px; padding: 1px 8px; justify-self: start; white-space: nowrap; }
 .lab.was { background: var(--was-soft); color: var(--was); }
 .lab.now, .lab.add { background: var(--accent-soft); color: var(--accent); }

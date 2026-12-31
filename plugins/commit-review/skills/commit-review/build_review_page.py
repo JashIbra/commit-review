@@ -1,5 +1,8 @@
-"""Builds the review page: build_review_page.py <list.md> <out.html> <template.html> <title> <subtitle> <localStorage key> [language or words file]."""
+"""Builds the review page: build_review_page.py <list.md> <out.html> <template.html> <title> <subtitle> <localStorage key> [language or words file] [repository].
+
+With the repository every commit line gets its changed code under it, folded."""
 import html, json, os, re, sys
+from commit_code import render_commit_code
 def read_page_words(language_or_file):
     """The page's fixed words: a language of page_words.json, or a JSON file with the same keys for any other language."""
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'page_words.json'), encoding='utf-8') as words_file:
@@ -16,6 +19,7 @@ def read_page_words(language_or_file):
     return page_words
 source_path, output_path = sys.argv[1], sys.argv[2]
 page_words = read_page_words(sys.argv[7] if len(sys.argv) > 7 else 'ru')
+repository_path = sys.argv[8] if len(sys.argv) > 8 else None
 raw_lines = open(source_path, encoding='utf-8').read().split('\n')
 # join continuation lines
 joined_lines = []
@@ -175,6 +179,17 @@ def create_commit_key(commit_heading):
         commit_key = f'commit {address} {occurrence}'
     commit_keys.add(commit_key)
     return commit_key
+addresses_without_code = []
+def render_folded_code(commit_heading):
+    if not repository_path:
+        return ''
+    code_html, missing_addresses = render_commit_code(repository_path, commit_heading)
+    addresses_without_code.extend(missing_addresses)
+    if not code_html:
+        return ''
+    show_label, hide_label = html.escape(page_words['show_code']), html.escape(page_words['hide_code'])
+    return (f'<details class="commit-code"><summary><span class="when-closed">{show_label}</span><span class="when-open">{hide_label}</span></summary>'
+            f'{code_html}</details>')
 READ_LABEL = html.escape(page_words['read'])
 page_parts = []
 for review_item in review_items:
@@ -193,8 +208,10 @@ for review_item in review_items:
     for note in review_item['notes']:
         page_parts.append('<div class="note">' + render_labelled_paragraphs(note) + '</div>')
     for commit in review_item['commits']:
-        page_parts.append(f'<article class="commit" data-key="{html.escape(create_commit_key(commit["heading"]))}"><div class="chead"><input class="commit-read" type="checkbox" aria-label="{READ_LABEL}" title="{READ_LABEL}">' + (render_risk_mark(commit['risk']) if commit['risk'] else '') + format_inline_markup(commit['heading']) + '<button class="linkbtn commit-toggle" type="button" hidden></button></div>' + '\n'.join(render_labelled_paragraphs(commit_line) for commit_line in commit['lines']) + '</article>')
+        page_parts.append(f'<article class="commit" data-key="{html.escape(create_commit_key(commit["heading"]))}"><div class="chead"><input class="commit-read" type="checkbox" aria-label="{READ_LABEL}" title="{READ_LABEL}">' + (render_risk_mark(commit['risk']) if commit['risk'] else '') + format_inline_markup(commit['heading']) + '<button class="linkbtn commit-toggle" type="button" hidden></button></div>' + '\n'.join(render_labelled_paragraphs(commit_line) for commit_line in commit['lines']) + render_folded_code(commit['heading']) + '</article>')
     page_parts.append('</div></section>')
+if addresses_without_code:
+    sys.exit('NO PAGE: the commit does not have these lines, so the address in the list is wrong:\n' + '\n'.join(addresses_without_code))
 tail_html = ''.join('<p class="tail">' + format_inline_markup(tail_line) + '</p>' for tail_line in tail_lines)
 checked_progress_html = html.escape(page_words['checked_progress']).replace('{checked}', '<b id="done-count">0</b>').replace('{total}', str(len(review_items)))
 risk_legend_html = '<ul class="risks">' + ''.join(f'<li><span aria-hidden="true">{risk}</span> {html.escape(meaning)}</li>' for risk, meaning in RISKS.items()) + '</ul>' if has_risk_marks else ''

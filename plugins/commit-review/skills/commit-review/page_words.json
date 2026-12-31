@@ -21,6 +21,8 @@
     "collapse": "Свернуть",
     "done": "Готово",
     "read": "Прочитано",
+    "show_code": "Показать код",
+    "hide_code": "Скрыть код",
     "risks": {
       "🔴": "Особое внимание: ошибка нанесёт большой урон, например пропадут данные или их увидит чужой человек.",
       "🟡": "Среднее влияние: ошибку люди заметят, но данные останутся целы.",
@@ -73,6 +75,8 @@
     "collapse": "Collapse",
     "done": "Done",
     "read": "Read",
+    "show_code": "Show the code",
+    "hide_code": "Hide the code",
     "risks": {
       "🔴": "Special attention: a mistake does great damage, for example data is lost or a stranger sees it.",
       "🟡": "Medium impact: people notice a mistake, but no data is lost.",
